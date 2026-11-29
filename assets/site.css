@@ -547,3 +547,6 @@ h1,h2,h3,h4{letter-spacing:-.035em}
 .nav.scrolled .theme-toggle .theme-symbol{background:var(--surface)}
 @media (max-width:860px){.nav.scrolled .wrap{width:calc(100% - 20px);height:60px;padding-inline:14px;border-radius:22px}.nav.scrolled .nav-cta{display:none}}
 @media (prefers-reduced-motion:reduce){.nav,.nav .wrap,.theme-toggle .theme-symbol{transition:none!important;will-change:auto}}
+
+/* Keep the globe's own halo; hide the separate rotating orbit and dot. */
+.hero-orbits{display:none}
