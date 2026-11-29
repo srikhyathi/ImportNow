@@ -7,8 +7,8 @@ const labelsEl=document.getElementById('glabels'), host=canvas.parentElement;
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.35:1.75));
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
 const scene=new THREE.Scene();
@@ -55,10 +55,16 @@ const rim=new THREE.Mesh(new THREE.SphereGeometry(R*1.02,96,96),new THREE.Shader
   vertexShader:`varying vec3 vN;varying vec3 vV;varying vec3 vWN;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vWN=normalize(mat3(modelMatrix)*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`,
   fragmentShader:`uniform vec3 uSun;varying vec3 vN;varying vec3 vV;varying vec3 vWN;void main(){float f=pow(1.-max(dot(vN,vV),0.),3.2);float day=smoothstep(-.35,.4,dot(vWN,uSun));gl_FragColor=vec4(mix(vec3(.25,.45,.9),vec3(.45,.72,1.),day),f*(.35+.65*day));}`}));
 outer.add(rim);
-const halo=new THREE.Mesh(new THREE.SphereGeometry(R*1.11,96,96),new THREE.ShaderMaterial({side:THREE.BackSide,transparent:true,depthWrite:false,
+const halo=new THREE.Mesh(new THREE.SphereGeometry(R*1.13,96,96),new THREE.ShaderMaterial({side:THREE.BackSide,transparent:true,depthWrite:false,
+  uniforms:{uPulse:{value:1}},
   vertexShader:`varying vec3 vN;void main(){vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-  fragmentShader:`varying vec3 vN;void main(){float i=pow(max(.58-dot(vN,vec3(0.,0.,1.)),0.),2.4);gl_FragColor=vec4(.42,.66,1.,i*1.05);}`}));
+  fragmentShader:`uniform float uPulse;varying vec3 vN;void main(){float i=pow(max(.58-dot(vN,vec3(0.,0.,1.)),0.),2.4);gl_FragColor=vec4(.34,.58,1.,i*uPulse*.92);}`}));
 outer.add(halo);
+// A second, broad atmospheric layer adds a soft blue falloff beyond the crisp limb.
+const atmosphere=new THREE.Mesh(new THREE.SphereGeometry(R*1.2,64,64),new THREE.ShaderMaterial({side:THREE.BackSide,transparent:true,depthWrite:false,
+  vertexShader:`varying vec3 vN;void main(){vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`varying vec3 vN;void main(){float f=pow(max(.62-dot(vN,vec3(0.,0.,1.)),0.),3.6);gl_FragColor=vec4(.2,.48,.95,f*.23);}`}));
+outer.add(atmosphere);
 
 // cities
 const cities={
@@ -83,7 +89,7 @@ for(const k in cities){
   const dot=new THREE.Mesh(new THREE.SphereGeometry(.02,16,16),new THREE.MeshBasicMaterial({color:col}));dot.position.copy(pos);globe.add(dot);
   const ring=new THREE.Mesh(new THREE.RingGeometry(.028,.04,40),new THREE.MeshBasicMaterial({color:col,transparent:true,side:THREE.DoubleSide,depthWrite:false}));
   ring.position.copy(pos);ring.lookAt(pos.clone().multiplyScalar(2));globe.add(ring);
-  markers.push({ring,phase:Math.random()});
+  markers.push({ring,phase:markers.length*.19});
   if(c.side){const el=document.createElement('div');el.className='glabel';el.innerHTML=`<svg class="flag"><use href="#flag-${c.c}"/></svg>${c.n}`;labelsEl.appendChild(el);c.el=el}
 }
 
@@ -121,32 +127,36 @@ function resize(){
     const txt=document.querySelector('.hero-content'),hr=host.getBoundingClientRect();
     const tr=txt?Math.min(txt.getBoundingClientRect().right-hr.left,w*.62):w*.5;
     const trw=(tr/w-.5)*2*hw,avail=hw-trw;
-    const r=Math.min(hh*.8,Math.max(avail*.78,hh*.5));
-    outer.position.set(trw+.18+r*1.12,-.15,0);scale=r/R;
+    const r=Math.min(hh*.62,Math.max(avail*.55,hh*.42));
+    outer.position.set(trw+.18+r*1.28,-.1,0);scale=r/R;
     const bleed=(outer.position.x+r)-hw;yawOff=bleed>0?-Math.asin(Math.min(1,bleed/r))*.75:0; // turn China back into view
   }
   else{yawOff=0; // phones/tablets: the hero can be taller than the screen, so place the globe in the top of the *visible* screen
     const hh=camera.position.z*Math.tan(THREE.MathUtils.degToRad(camera.fov/2)),k=2*hh/h;
-    const vh=Math.min(innerHeight,h),rPx=Math.min(vh*.2,w*.42),cyPx=Math.max(vh*.27,rPx+84);
+    const vh=Math.min(innerHeight,h),rPx=Math.min(vh*.15,w*.3),cyPx=Math.max(vh*.22,rPx+68);
     outer.position.set(0,hh-cyPx*k,0);scale=rPx*k/R;
   }
 }
 addEventListener('resize',resize);resize();
 
-let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+let mx=0,my=0,targetX=0,targetY=0;
+if(!reduceMotion)addEventListener('pointermove',e=>{targetX=e.clientX/innerWidth-.5;targetY=e.clientY/innerHeight-.5},{passive:true});
 let visible=true;new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(host);
 const tmp=new THREE.Vector3(),camDir=new THREE.Vector3(),center=new THREE.Vector3(),nrm=new THREE.Vector3();
 const clock=new THREE.Clock();let intro=0;
 (function frame(){
   requestAnimationFrame(frame);
   if(!visible)return;
-  const t=reduceMotion?3:clock.getElapsedTime();
-  intro=Math.min(1,intro+.012);const ei=ease(intro);
+  const dt=Math.min(clock.getDelta(),.05),t=reduceMotion?3:clock.elapsedTime;
+  const follow=1-Math.exp(-dt*4.5);
+  if(!reduceMotion){mx+=(targetX-mx)*follow;my+=(targetY-my)*follow;intro=Math.min(1,intro+dt*.85)}else intro=1;
+  const ei=ease(intro);
   const sway=reduceMotion?0:Math.sin(t*.22)*.16;
-  globe.rotation.y+=((baseY+yawOff+sway+mx*.3-(1-ei)*1.3)-globe.rotation.y)*.05;
-  outer.rotation.x+=((baseX+my*.12)-outer.rotation.x)*.05;
+  globe.rotation.y+=(baseY+yawOff+sway+mx*.3-(1-ei)*1.3-globe.rotation.y)*follow;
+  outer.rotation.x+=(baseX+my*.12-outer.rotation.x)*follow;
   outer.scale.setScalar(scale*(.82+.18*ei));
-  clouds.rotation.y=t*.012;
+  clouds.rotation.y=reduceMotion?0:t*.016;
+  halo.material.uniforms.uPulse.value=reduceMotion?1:.94+Math.sin(t*.8)*.06;
   for(const a of arcs){a.mat.uniforms.uT.value=t;const h=(t*.15+a.off)%1;a.head.position.copy(a.curve.getPoint(h));a.head.material.opacity=Math.sin(h*Math.PI)}
   for(const m of markers){const k=(t*.6+m.phase)%1;m.ring.scale.setScalar(1+k*2.2);m.ring.material.opacity=(1-k)*.9}
   renderer.render(scene,camera);

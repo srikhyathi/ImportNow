@@ -29,11 +29,31 @@ if(hdr){
   hdr.outerHTML=`<header class="nav${page==='home'?'':' solid'}" id="nav"><div class="wrap">
     <a href="${page==='home'?'#home':'index.html'}" class="logo" aria-label="ImportNow home">IMP<svg><use href="#logo-o"/></svg>RTNOW</a>
     <nav class="nav-links">${links.map(([t,h])=>`<a href="${h}"${(t==='Blog'&&page!=='home')?' class="active"':''}>${t}</a>`).join('')}</nav>
+    <button class="theme-toggle nav-theme" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch color theme"><span class="theme-symbol" aria-hidden="true">☾</span></button>
     <a class="btn btn-primary nav-cta" href="${home}#contact">Get a free quote</a>
     <button class="burger" id="burger" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div></header>
-  <div class="mobile-menu" id="mmenu">${links.map(([t,h])=>`<a href="${h}">${t}</a>`).join('')}</div>`;
+  <div class="mobile-menu" id="mmenu">${links.map(([t,h])=>`<a href="${h}">${t}</a>`).join('')}<button class="theme-toggle mobile-theme" type="button" data-theme-toggle><span class="theme-symbol" aria-hidden="true">☾</span><span class="theme-copy">Dark mode</span></button></div>`;
 }
+
+/* ---------- persistent light / dark theme ---------- */
+const themeRoot=document.documentElement;
+const themeMeta=document.querySelector('meta[name="theme-color"]');
+function setTheme(theme,save=true){
+  themeRoot.dataset.theme=theme;
+  document.querySelectorAll('[data-theme-toggle]').forEach(button=>{
+    const toDark=theme!=='dark';
+    button.setAttribute('aria-label',`Switch to ${toDark?'dark':'light'} mode`);
+    button.setAttribute('aria-pressed',String(!toDark));
+    const symbol=button.querySelector('.theme-symbol');if(symbol)symbol.textContent=toDark?'☾':'☀';
+    const copy=button.querySelector('.theme-copy');if(copy)copy.textContent=toDark?'Dark mode':'Light mode';
+  });
+  if(themeMeta)themeMeta.content=theme==='dark'?'#0a0d12':'#f6f6f7';
+  if(save)try{localStorage.setItem('importnow-theme',theme)}catch{}
+}
+const savedTheme=(()=>{try{return localStorage.getItem('importnow-theme')}catch{return null}})();
+setTheme(savedTheme==='dark'||savedTheme==='light'?savedTheme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),false);
+document.querySelectorAll('[data-theme-toggle]').forEach(button=>button.addEventListener('click',()=>setTheme(themeRoot.dataset.theme==='dark'?'light':'dark')));
 
 /* ---------- footer ---------- */
 const ftr=document.getElementById('site-footer');
