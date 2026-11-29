@@ -133,7 +133,7 @@ No build tools, compilation, or package installations are required.
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/srikhyathi/importnow.git
+git clone https://github.com/srikhyathi/ImportNow.git
 
 # 2. Navigate to the project directory
 cd importnow
