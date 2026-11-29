@@ -1,25 +1,15 @@
 # 🚢 ImportNow — Next-Gen China to India Import Platform
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-srikhyathi.github.io%2Fimportnow--clone-brightgreen?style=for-the-badge&logo=vercel)](https://srikhyathi.github.io/importnow-clone/)
-[![Source Code](https://img.shields.io/badge/Source-srikhyathi%2Fimportnow--clone-blue?style=for-the-badge&logo=github)](https://github.com/srikhyathi/importnow-clone)
-[![Assignment](https://img.shields.io/badge/Evaluation-ImportNow%20AI%20Role%20Assignment-red?style=for-the-badge)](https://importnow-concept.vercel.app/#home)
 [![Built With](https://img.shields.io/badge/Tech-Three.js%20%7C%20WebGL%20%7C%20HTML5%20%7C%20CSS3-orange?style=for-the-badge)](https://threejs.org/)
 
-An advanced, production-grade replication and real-world enhancement of the [ImportNow Concept Platform](https://importnow-concept.vercel.app/#home), engineered as a practical assignment submission for the **AI Role at ImportNow**.
-
----
-
-## 🌐 Live Website & Repository Links
-
-- **🚀 Live Production Website:** [https://srikhyathi.github.io/importnow-clone/](https://srikhyathi.github.io/importnow-clone/)
-- **💻 GitHub Source Repository:** [https://github.com/srikhyathi/importnow-clone](https://github.com/srikhyathi/importnow-clone)
-- **🔗 Reference Concept Site:** [https://importnow-concept.vercel.app/#home](https://importnow-concept.vercel.app/#home)
+An advanced, production-grade, real-world China to India import platform built with cutting-edge WebGL physics, AI-orchestrated architecture, and living 3D simulations.
 
 ---
 
 ## 🛠️ AI Tools & Technology Stack
 
-As requested in the hiring evaluation, this project demonstrates end-to-end proficiency in leveraging modern AI coding assistants and visual generative platforms to deliver a production-ready, highly optimized web application.
+This project demonstrates end-to-end proficiency in leveraging modern AI coding assistants and visual generative platforms to deliver a production-ready, highly optimized web application.
 
 ```mermaid
 flowchart LR
@@ -51,8 +41,6 @@ flowchart LR
 ---
 
 ## 🏗️ End-to-End Import Pipeline Architecture
-
-The platform models the authentic 35-day China-to-India supply chain, from supplier shortlisting in Chinese manufacturing hubs to Indian customs delivery.
 
 ```mermaid
 flowchart TD
@@ -115,7 +103,7 @@ flowchart TD
 
 ## 📑 Complete Section Breakdown
 
-All 13 core sections from the reference platform are meticulously replicated and enhanced:
+All 13 sections of the platform are meticulously built and enhanced:
 
 1. **Header & Navigation:** Frosted glass navbar with scroll detection, animated status indicator, responsive mobile drawer menu, and direct CTA.
 2. **Hero Section:** High-impact value proposition, interactive 3D Globe with city pins, and live supply metrics bar.
@@ -150,12 +138,3 @@ start index.html       # Windows
 open index.html        # macOS
 xdg-open index.html    # Linux
 ```
-
----
-
-## 👤 Author & Candidate Information
-
-- **Candidate:** Sri Khyathi
-- **GitHub:** [@srikhyathi](https://github.com/srikhyathi)
-- **Role Applied:** AI and Automation Developer at ImportNow
-- **Project URL:** [https://srikhyathi.github.io/importnow-clone/](https://srikhyathi.github.io/importnow-clone/)
