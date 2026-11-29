@@ -46,7 +46,7 @@ a { text-decoration: none; color: inherit; }
 ul { list-style: none; }
 img, canvas, svg { display: block; }
 
-.wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 @media (max-width: 620px) { .wrap { padding: 0 16px; } }
 
 .section { padding: 110px 0; }
@@ -168,7 +168,7 @@ img, canvas, svg { display: block; }
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 24px;
 }
 .nav-links a {
   font-family: 'Inter', sans-serif;
@@ -177,6 +177,7 @@ img, canvas, svg { display: block; }
   color: var(--muted);
   position: relative;
   padding: 6px 0;
+  white-space: nowrap;
   transition: color .2s;
 }
 .nav-links a:hover,
@@ -228,7 +229,7 @@ img, canvas, svg { display: block; }
 }
 .mobile-menu .nav-cta { margin-top: 14px; border: none; width: 100%; }
 
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .nav-links, .nav-cta { display: none; }
   .burger { display: flex; }
 }
@@ -247,10 +248,12 @@ img, canvas, svg { display: block; }
 }
 .hero-globe-bg {
   position: absolute;
-  top: 0; right: -4%; bottom: 0;
-  width: 56%;
-  pointer-events: none;
+  top: 0; right: 0; bottom: 0;
+  width: 48%;
+  pointer-events: auto;
+  cursor: grab;
 }
+.hero-globe-bg:active { cursor: grabbing; }
 #globe { width: 100%; height: 100%; }
 .globe-labels {
   position: absolute;
@@ -276,7 +279,7 @@ img, canvas, svg { display: block; }
 .hero-content {
   position: relative;
   z-index: 2;
-  max-width: 610px;
+  max-width: 560px;
 }
 .chip {
   display: inline-flex;
@@ -518,6 +521,7 @@ img, canvas, svg { display: block; }
   display: flex;
   flex-direction: column;
   gap: 10px;
+  pointer-events: auto;
 }
 .j-step {
   background: rgba(255,255,255,.65);
@@ -529,6 +533,7 @@ img, canvas, svg { display: block; }
   align-items: flex-start;
   gap: 14px;
   opacity: 0.42;
+  cursor: pointer;
   transition: opacity .3s, background .3s, border-color .3s, transform .3s;
 }
 .j-step.on {
@@ -1138,6 +1143,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--text); }
 .ft-bottom {
   border-top: 1px solid rgba(255,255,255,.1);
   padding-top: 24px;
+  padding-right: 76px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1146,6 +1152,44 @@ input:focus, select:focus, textarea:focus { border-color: var(--text); }
   font-size: 13px;
   color: #71717a;
 }
+
+/* Landed Cost Estimator Widget */
+.estimator-card {
+  margin-top: 22px;
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.estimator-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.estimator-head h4 { font-size: 15px; }
+.estimator-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--red);
+  background: rgba(227,36,27,.08);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.est-result {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: var(--bg2);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.est-result strong { font-family: 'Sora', sans-serif; font-size: 18px; color: var(--text); }
+.est-result span { font-size: 12.5px; color: var(--muted); }
 .concept-badge {
   border: 1px dashed rgba(255,255,255,.2);
   border-radius: 999px;

@@ -626,6 +626,33 @@
             <div><small>Offices</small><strong>Hyderabad, India · Shanghai, China</strong></div>
           </div>
         </div>
+
+        <div class="estimator-card">
+          <div class="estimator-head">
+            <h4>Instant Landed Cost Estimator</h4>
+            <span class="estimator-badge">Live Calculator</span>
+          </div>
+          <div class="form-row">
+            <div class="form-group" style="margin-bottom:0">
+              <label for="estValue">Factory Order (₹)</label>
+              <input type="number" id="estValue" value="500000" min="10000" step="10000" />
+            </div>
+            <div class="form-group" style="margin-bottom:0">
+              <label for="estMode">Shipping Mode</label>
+              <select id="estMode">
+                <option value="sea">Sea Freight (30–35 days)</option>
+                <option value="air">Air Cargo (7–10 days)</option>
+              </select>
+            </div>
+          </div>
+          <div class="est-result">
+            <div>
+              <span>Est. Total Landed Cost (incl. freight, duty &amp; GST)</span>
+              <strong id="estTotal">₹6,90,000</strong>
+            </div>
+            <span id="estEta">ETA: 30–35 days</span>
+          </div>
+        </div>
       </div>
       <div class="rv d2">
         <form class="quote-form" id="quoteForm">

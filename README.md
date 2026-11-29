@@ -6,7 +6,7 @@ A pixel-faithful replica of [ImportNow](https://importnow-concept.vercel.app/#ho
 
 ## 🚀 Live Demo
 
-> **[Click here to view the live website](#)** *(deploy link goes here)*
+> **[Click here to view the live website](https://srikhyathi.github.io/importnow-clone/)**
 
 ---
 
@@ -44,13 +44,12 @@ All 13 sections of the original website have been replicated:
 
 ## ✨ Key Features
 
-- 🌍 **Animated 3D Globe** – Canvas-based rotating Earth with trade arcs and city pins
-- 📜 **Scroll Progress Bar** – Red bar at the top tracking page scroll
-- 🎞️ **Scroll Reveal Animations** – Elements fade in as you scroll (IntersectionObserver)
-- 🚢 **Journey Progress Tracker** – Ship moves across route as you scroll through steps
-- 📱 **Fully Responsive** – Works on mobile, tablet and desktop
-- 💬 **WhatsApp Form** – Contact form pre-fills a WhatsApp message
-- 🎨 **Design-faithful** – Matching color palette, typography and layout
+- 🌍 **Interactive 3D Earth Globe** – Canvas-based rotating Earth with continents, atmospheric glow, drag-to-rotate interaction, animated China → India trade pulses, and city pins
+- 🚢 **3D Scroll-Driven Shipment Journey** – Three.js 3D ocean, gantry cranes, and container ship sailing from Shanghai to Chennai (`Day 0`–`Day 35`) with clickable steps
+- 💰 **Instant Landed Cost Estimator** – Live calculator estimating total landed cost (freight, customs duty & GST) and ETA for Sea vs. Air cargo
+- 📜 **Scroll Progress Bar & Reveals** – Red top progress bar + IntersectionObserver reveal animations
+- 📱 **Fully Responsive** – Works cleanly on mobile, tablet, and desktop
+- 💬 **WhatsApp Quote Integration** – Contact form pre-fills a structured WhatsApp quote message
 
 ---
 
