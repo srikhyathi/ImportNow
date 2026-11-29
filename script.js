@@ -94,7 +94,7 @@ document.querySelectorAll('section[id]').forEach(s =>
   const sun = new THREE.DirectionalLight(0xfff8e7, 2.8);
   sun.position.set(5, 3, 5);
   scene.add(sun);
-  const rimLight = new THREE.PointLight(0x1133ff, 0.6, 12);
+  const rimLight = new THREE.PointLight(0xffffff, 0.3, 12);
   rimLight.position.set(-4, 2, -3);
   scene.add(rimLight);
 
@@ -225,15 +225,7 @@ document.querySelectorAll('section[id]').forEach(s =>
   );
   scene.add(cloudSphere);
 
-  /* Atmospheric glow */
-  scene.add(new THREE.Mesh(
-    new THREE.SphereGeometry(1.06, 48, 48),
-    new THREE.MeshPhongMaterial({ color: 0x3366ff, transparent: true, opacity: 0.09, side: THREE.FrontSide, depthWrite: false })
-  ));
-  scene.add(new THREE.Mesh(
-    new THREE.SphereGeometry(1.14, 32, 32),
-    new THREE.MeshBasicMaterial({ color: 0x1144cc, transparent: true, opacity: 0.05, side: THREE.BackSide, depthWrite: false })
-  ));
+  /* Atmospheric blue glow removed */
 
   /* ── City pins + arcs ── */
   const cities = [

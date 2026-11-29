@@ -9,53 +9,6 @@ An advanced, production-grade, real-world China to India import platform built w
 
 ---
 
-## 🏗️ End-to-End Import Pipeline Architecture
-
-<table>
-  <tr>
-    <td align="center" style="background:#f8fafc;border:2px solid #94a3b8;border-radius:8px;padding:10px"><b>🏭 Indian Business<br/>Requirement</b><br/><sub>Specification · MOQ · Target Cost</sub></td>
-    <td align="center">➡️</td>
-    <td align="center" style="background:#fee2e2;border:2px solid #ef4444;border-radius:8px;padding:10px"><b>🔍 Factory Sourcing</b><br/><sub>Yiwu · Guangzhou · Shenzhen · Foshan</sub></td>
-    <td align="center">➡️</td>
-    <td align="center" style="background:#fef3c7;border:2px solid #f59e0b;border-radius:8px;padding:10px"><b>✅ On-Ground<br/>Verification</b><br/><sub>Factory Audit · Sample Inspection</sub></td>
-  </tr>
-  <tr><td colspan="5" align="center">⬇️</td></tr>
-  <tr>
-    <td align="center" style="background:#dcfce7;border:2px solid #22c55e;border-radius:8px;padding:10px"><b>🚪 Last-Mile Delivery</b><br/><sub>Warehouse / Factory across India</sub></td>
-    <td align="center">⬅️</td>
-    <td align="center" style="background:#ffedd5;border:2px solid #f97316;border-radius:8px;padding:10px"><b>🛃 Customs Clearance<br/>& Taxation</b><br/><sub>Bill of Entry · BCD · IGST</sub></td>
-    <td align="center">⬅️</td>
-    <td align="center" style="background:#dbeafe;border:2px solid #3b82f6;border-radius:8px;padding:10px"><b>🚢 Shanghai Hub<br/>Consolidation</b><br/><sub>Container Stuffing · Customs Sealing</sub></td>
-  </tr>
-  <tr><td colspan="5" align="center">⬆️ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ⬇️</td></tr>
-  <tr>
-    <td colspan="2"></td>
-    <td align="center" style="background:#e0e7ff;border:2px solid #6366f1;border-radius:8px;padding:10px"><b>🌊 Sea Transit — Days 14–32</b><br/><sub>Shanghai → South China Sea → Malacca Strait → Bay of Bengal</sub></td>
-    <td align="center">➡️</td>
-    <td align="center" style="background:#f3e8ff;border:2px solid #a855f7;border-radius:8px;padding:10px"><b>⚓ Indian Port Ingestion</b><br/><sub>Nhava Sheva / Chennai Terminal</sub></td>
-  </tr>
-</table>
-
-```mermaid
-flowchart TD
-    Start["🏭 Indian Business Requirement<br/>(Specification · Target Landed Cost · MOQ)"] --> Sourcing["🔍 1. Hub-Specific Factory Sourcing<br/>(Yiwu · Guangzhou · Shenzhen · Foshan)"]
-    Sourcing --> Verification["✅ 2. On-Ground Verification<br/>(Factory Audit · Sample Inspection · License Check)"]
-    Verification --> Warehouse["📦 3. Shanghai Hub Consolidation<br/>(Container Stuffing · Quality Video Logs · Customs Sealing)"]
-    Warehouse --> Ocean["🌊 4. Sea Transit — Days 14 to 32<br/>(Shanghai Port → South China Sea → Malacca Strait → Bay of Bengal)"]
-    Ocean --> PortIndia["⚓ 5. Indian Port Ingestion<br/>(Nhava Sheva / Chennai Port Terminal Discharge)"]
-    PortIndia --> Customs["🛃 6. Customs Clearance & Taxation<br/>(Bill of Entry · Basic Customs Duty · Social Welfare Surcharge · IGST)"]
-    Customs --> Delivery["🚚 7. Last-Mile Doorstep Delivery<br/>(Direct Delivery to Warehouse / Factory across India)"]
-
-    style Start fill:#f8fafc,stroke:#94a3b8,stroke-width:3px,color:#1e293b
-    style Sourcing fill:#fee2e2,stroke:#ef4444,stroke-width:3px,color:#7f1d1d
-    style Verification fill:#fef3c7,stroke:#f59e0b,stroke-width:3px,color:#78350f
-    style Warehouse fill:#dbeafe,stroke:#3b82f6,stroke-width:3px,color:#1e3a5f
-    style Ocean fill:#e0e7ff,stroke:#6366f1,stroke-width:3px,color:#1e1b4b
-    style PortIndia fill:#f3e8ff,stroke:#a855f7,stroke-width:3px,color:#3b0764
-    style Customs fill:#ffedd5,stroke:#f97316,stroke-width:3px,color:#7c2d12
-    style Delivery fill:#dcfce7,stroke:#22c55e,stroke-width:3px,color:#14532d
-```
-
 ---
 
 ## 🛠️ AI Tools & Technology Stack
@@ -86,6 +39,34 @@ flowchart LR
 | **Antigravity AI Assistant** | Orchestration, debugging, and WebGL physics synthesis | Designing custom 3D particle shaders, bow spray vectors, and scroll-linked camera matrices. |
 | **Three.js (WebGL)** | Real-world interactive 3D simulations | Powers the rotating Earth globe and the dynamic container vessel voyage with wave physics. |
 | **Vanilla HTML5 / CSS3 / JS** | Runtime core | Ultra-lightweight footprint, zero npm/framework bloat, sub-second First Contentful Paint. |
+
+---
+
+---
+
+## 🏗️ End-to-End Import Pipeline Architecture
+
+```mermaid
+flowchart TD
+    Start["🏭 Indian Business Requirement<br/>(Specification · Target Landed Cost · MOQ)"] --> Sourcing["🔍 1. Hub-Specific Factory Sourcing<br/>(Yiwu · Guangzhou · Shenzhen · Foshan)"]
+    Sourcing --> Verification["✅ 2. On-Ground Verification<br/>(Factory Audit · Sample Inspection · License Check)"]
+    Verification --> Warehouse["📦 3. Shanghai Hub Consolidation<br/>(Container Stuffing · Quality Video Logs · Customs Sealing)"]
+    Warehouse --> Ocean["🌊 4. Sea Transit — Days 14 to 32<br/>(Shanghai Port → South China Sea → Malacca Strait → Bay of Bengal)"]
+    Ocean --> PortIndia["⚓ 5. Indian Port Ingestion<br/>(Nhava Sheva / Chennai Port Terminal Discharge)"]
+    PortIndia --> Customs["🛃 6. Customs Clearance & Taxation<br/>(Bill of Entry · Basic Customs Duty · Social Welfare Surcharge · IGST)"]
+    Customs --> Delivery["🚚 7. Last-Mile Doorstep Delivery<br/>(Direct Delivery to Warehouse / Factory across India)"]
+
+    style Start fill:#f8fafc,stroke:#94a3b8,stroke-width:3px,color:#1e293b
+    style Sourcing fill:#fee2e2,stroke:#ef4444,stroke-width:3px,color:#7f1d1d
+    style Verification fill:#fef3c7,stroke:#f59e0b,stroke-width:3px,color:#78350f
+    style Warehouse fill:#dbeafe,stroke:#3b82f6,stroke-width:3px,color:#1e3a5f
+    style Ocean fill:#e0e7ff,stroke:#6366f1,stroke-width:3px,color:#1e1b4b
+    style PortIndia fill:#f3e8ff,stroke:#a855f7,stroke-width:3px,color:#3b0764
+    style Customs fill:#ffedd5,stroke:#f97316,stroke-width:3px,color:#7c2d12
+    style Delivery fill:#dcfce7,stroke:#22c55e,stroke-width:3px,color:#14532d
+```
+
+---
 
 ---
 
