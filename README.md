@@ -64,15 +64,17 @@ The site is static and has no package-install or build step. Three.js and the fo
 
 ## Run locally
 
-From the project directory, start Python’s built-in web server:
+In PowerShell, clone the repository and start Python’s built-in web server:
 
 ```powershell
+git clone https://github.com/srikhyathi/ImportNow.git
+cd ImportNow
 py -m http.server 8123
 ```
 
-Then open [http://localhost:8123](http://localhost:8123). Stop the server with `Ctrl+C`.
+Open [http://localhost:8123](http://localhost:8123) in your browser. When you’re finished, stop the server with `Ctrl+C`.
 
-A local web server is recommended because the globe and voyage scenes use JavaScript modules; opening `index.html` directly may block them in the browser.
+The globe and voyage scenes use JavaScript modules, so run the site through the local server instead of opening `index.html` directly.
 
 ## Project files
 
