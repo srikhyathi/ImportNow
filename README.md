@@ -47,7 +47,7 @@ flowchart LR
 ## 🏗️ End-to-End Import Pipeline Architecture
 
 ```mermaid
-flowchart TD
+flowchart LR
     Start["🏭 Indian Business Requirement<br/>(Specification · Target Landed Cost · MOQ)"] --> Sourcing["🔍 1. Hub-Specific Factory Sourcing<br/>(Yiwu · Guangzhou · Shenzhen · Foshan)"]
     Sourcing --> Verification["✅ 2. On-Ground Verification<br/>(Factory Audit · Sample Inspection · License Check)"]
     Verification --> Warehouse["📦 3. Shanghai Hub Consolidation<br/>(Container Stuffing · Quality Video Logs · Customs Sealing)"]
