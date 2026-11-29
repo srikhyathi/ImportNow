@@ -1,4 +1,4 @@
-# 🚢 TradeBridge — AI-Powered China to India Import & Logistics Platform
+# 🚢 ImportNow — AI-Powered China to India Import & Logistics Platform
 
 [![Live Demo](https://img.shields.io/badge/🌐%20Live%20Demo-Visit%20Website-brightgreen?style=for-the-badge&logo=vercel)](https://srikhyathi.github.io/importnow/)
 [![Built With](https://img.shields.io/badge/Tech-Three.js%20%7C%20WebGL%20%7C%20HTML5%20%7C%20CSS3-orange?style=for-the-badge)](https://threejs.org/)
