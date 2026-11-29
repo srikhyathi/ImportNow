@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Import Guide — ImportNow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="nav scrolled">
+    <div class="wrap nav-inner">
+      <a href="index.html#home" class="logo">
+        IMP<svg class="logo-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>RTNOW
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#journey">How it works</a></li>
+        <li><a href="index.html#products">What we import</a></li>
+        <li><a href="index.html#trips">China trips</a></li>
+        <li><a href="blog.html" class="active">Blog</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <a href="index.html#contact" class="btn btn-primary nav-cta">Get a free quote</a>
+    </div>
+  </nav>
+
+  <article class="section" style="padding-top:130px;max-width:780px;margin:0 auto;padding-inline:24px">
+    <a href="blog.html" style="font-size:14px;font-weight:600;color:var(--red)">← Back to all guides</a>
+    <h1 id="postTitle" style="font-size:clamp(28px,4vw,44px);margin:18px 0 12px">Import Guide</h1>
+    <p id="postMeta" style="font-size:14px;color:var(--dim);margin-bottom:32px"></p>
+    <div id="postBody" style="display:grid;gap:18px;font-size:16.5px;line-height:1.75;color:var(--muted)"></div>
+    <div style="margin-top:48px;padding:28px;background:var(--bg2);border-radius:18px">
+      <h3 style="margin-bottom:8px">Ready to start importing?</h3>
+      <p style="margin-bottom:18px">Share what you want to source and get landed cost and timelines free of charge.</p>
+      <a href="index.html#contact" class="btn btn-primary">Get a free sourcing quote →</a>
+    </div>
+  </article>
+
+  <script>
+    const posts = {
+      "how-to-import-from-china-to-india": {
+        title: "How to Import from China to India in 2026: A Step-by-Step Guide",
+        meta: "18 November 2026 · 7 min read",
+        body: [
+          "Importing directly from Chinese factories gives Indian businesses better margins, custom branding, and access to products not yet available locally.",
+          "1. Get your Import Export Code (IEC) and GST registration ready for commercial shipments.",
+          "2. Shortlist verified factories—not middlemen—in the right industrial hub (Yiwu, Guangzhou, Shenzhen, or Foshan).",
+          "3. Inspect samples and verify factory licences before making any advance payment.",
+          "4. Run pre-shipment quality control with photo and video reports before sealing the container.",
+          "5. Ship via sea freight (FCL/LCL) or air cargo, clear customs & GST at Nhava Sheva or Chennai, and deliver directly to your doorstep."
+        ]
+      },
+      "yiwu-vs-guangzhou-vs-foshan": {
+        title: "Yiwu, Guangzhou or Foshan? Choosing the Right Chinese Market for Your Product",
+        meta: "12 November 2026 · 6 min read",
+        body: [
+          "Each industry in China has its own dedicated manufacturing hub. Visiting the right city saves days of searching and lowers your landed cost.",
+          "• Yiwu: World's largest small-goods wholesale market — ideal for supermarket stock, kitchenware, toys, and gifts.",
+          "• Foshan: China's furniture and building materials capital — ideal for villa furniture, office desks, and hotel fit-outs.",
+          "• Guangzhou & Shenzhen: Electronics, LED screens, EV kits, and automotive accessories."
+        ]
+      },
+      "importing-furniture-from-china": {
+        title: "Importing Furniture from China: Costs, MOQ and What to Check",
+        meta: "5 November 2026 · 6 min read",
+        body: [
+          "From luxury villa sofas to motorised height-adjustable office desks (even MOQ 1 piece), Foshan offers unmatched variety and finish.",
+          "Always verify wood treatment, packaging protection for sea freight, and landed cost including customs duty and GST before ordering."
+        ]
+      },
+      "ev-scooter-ckd-kits": {
+        title: "Starting an EV Scooter Business with CKD Kits from China",
+        meta: "28 October 2026 · 5 min read",
+        body: [
+          "Importing Completely Knocked Down (CKD) electric scooter kits and sourcing battery cells separately reduces import duties and lets you assemble under your own Indian brand."
+        ]
+      },
+      "canton-fair-guide": {
+        title: "Canton Fair Guide for Indian Businesses: Dates, Visa and What to Expect",
+        meta: "20 October 2026 · 6 min read",
+        body: [
+          "The Canton Fair in Guangzhou runs twice a year — Spring (April–May) and Autumn (October–November). With ImportNow's guided trips, visa invitations, hotels near the fair, Indian food, and factory translators are all handled end to end."
+        ]
+      }
+    };
+    const slug = new URLSearchParams(location.search).get("p") || "how-to-import-from-china-to-india";
+    const post = posts[slug] || posts["how-to-import-from-china-to-india"];
+    document.title = post.title + " — ImportNow";
+    document.getElementById("postTitle").textContent = post.title;
+    document.getElementById("postMeta").textContent = post.meta;
+    document.getElementById("postBody").innerHTML = post.body.map(p => `<p>${p}</p>`).join("");
+  </script>
+</body>
+</html>
